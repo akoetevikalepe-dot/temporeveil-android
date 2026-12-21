@@ -26,16 +26,42 @@ object AlarmScheduler {
 
         val am = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val now = System.currentTimeMillis()
+        val exactAllowed = canScheduleExact(context)
 
         if (playlist.startEpochMillis > now) {
-            val startPi = buildPendingIntent(context, playlist.id, ACTION_START, playlist.id.hashCode() * 10 + 1)
-            am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, playlist.startEpochMillis, startPi)
+            val startPi = buildPendingIntent(
+                context,
+                playlist.id,
+                ACTION_START,
+                playlist.id.hashCode() * 10 + 1
+            )
+            scheduleSafe(am, playlist.startEpochMillis, startPi, exactAllowed)
         }
 
         val stopAt = playlist.stopEpochMillis
         if (stopAt != null && stopAt > now && stopAt > playlist.startEpochMillis) {
-            val stopPi = buildPendingIntent(context, playlist.id, ACTION_STOP, playlist.id.hashCode() * 10 + 2)
-            am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, stopAt, stopPi)
+            val stopPi = buildPendingIntent(
+                context,
+                playlist.id,
+                ACTION_STOP,
+                playlist.id.hashCode() * 10 + 2
+            )
+            scheduleSafe(am, stopAt, stopPi, exactAllowed)
+        }
+    }
+
+    private fun scheduleSafe(
+        am: AlarmManager,
+        triggerAtMillis: Long,
+        pendingIntent: PendingIntent,
+        exactAllowed: Boolean
+    ) {
+        runCatching {
+            if (exactAllowed) {
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent)
+            } else {
+                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent)
+            }
         }
     }
 
