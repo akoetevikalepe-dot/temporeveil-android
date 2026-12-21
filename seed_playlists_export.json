@@ -1,0 +1,40 @@
+[
+  {
+    "id": "pl_1797815183294",
+    "name": "Réveil du matin",
+    "entries": [
+      {
+        "entryId": "ent_1797815373789_huswlh",
+        "trackId": "trk_1797815373607_j0vrp3"
+      },
+      {
+        "entryId": "ent_1797815373789_lq3uz2",
+        "trackId": "trk_1797815373556_35wznb"
+      },
+      {
+        "entryId": "ent_1797815373789_68wjbo",
+        "trackId": "trk_1797815373702_n3kaqn"
+      },
+      {
+        "entryId": "ent_1797815373789_n99uiw",
+        "trackId": "trk_1797815373748_5qpwd7"
+      },
+      {
+        "entryId": "ent_1797815740029_v8zo02",
+        "trackId": "trk_1797815373556_35wznb"
+      }
+    ],
+    "mode": "loop",
+    "loopUntilStop": true,
+    "schedule": {
+      "enabled": true,
+      "startDate": "2026-12-24",
+      "startTime": "00:00:00",
+      "hasStopTime": true,
+      "stopDate": "2026-12-24",
+      "stopTime": "00:35:00"
+    },
+    "createdAt": 1797815183294,
+    "updatedAt": 1797816213757
+  }
+]
